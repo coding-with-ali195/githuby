@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Car Showroom</title>
+<style>
+  /* Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+  }
+
+  /* Navbar */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background-color: #1f1f1f;
+    border-bottom: 1px solid #333;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  nav .logo {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #ff6f61;
+    letter-spacing: 2px;
+    cursor: default;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: #e0e0e0;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+
+  nav ul li a:hover {
+    color: #ff6f61;
+  }
+
+  /* Hero Section */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4rem 3rem;
+    background: linear-gradient(135deg, #1f1f1f 0%, #121212 100%);
+    min-height: 90vh;
+  }
+
+  .hero-text {
+    max-width: 600px;
+  }
+
+  .hero-text h1 {
+    font-size: 3.8rem;
+    font-weight: 900;
+    color: #ff6f61;
+    margin-bottom: 1rem;
+  }
+
+  .hero-text p {
+    font-size: 1.25rem;
+    color: #cccccc;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .hero-text button {
+    background-color: #ff6f61;
+    color: #121212;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.9rem 2.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .hero-text button:hover {
+    background-color: #e85b4c;
+  }
+
+  .hero-image {
+    max-width: 550px;
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 111, 97, 0.5);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+
+    .hero-text {
+      max-width: 100%;
+      margin-bottom: 3rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+    }
+
+    nav ul {
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    nav {
+      padding: 1rem 1rem;
+    }
+
+    nav ul {
+      gap: 1rem;
+    }
+
+    .hero-text h1 {
+      font-size: 2rem;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+    }
+
+    .hero-text button {
+      padding: 0.75rem 2rem;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AutoLux</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#inventory">Inventory</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1>Drive Your Dream Car Today</h1>
+    <p>Explore our exclusive collection of luxury and sports cars. Experience unmatched performance, style, and sophistication.</p>
+    <button>Explore Inventory</button>
+  </div>
+  <img 
+    src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80" 
+    alt="Luxury sports car" 
+    class="hero-image" />
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Car Showroom Inventory</title>
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0 2rem 3rem 2rem;
+  }
+
+  h2 {
+    text-align: center;
+    color: #ff6f61;
+    margin: 3rem 0 2rem 0;
+    font-weight: 900;
+    font-size: 2.8rem;
+  }
+
+  .inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .car-card {
+    background-color: #1f1f1f;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px rgba(255, 111, 97, 0.25);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+  }
+
+  .car-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(255, 111, 97, 0.45);
+  }
+
+  .car-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .car-content {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .car-model {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ff6f61;
+    margin-bottom: 0.5rem;
+  }
+
+  .car-details {
+    font-size: 0.95rem;
+    color: #b0b0b0;
+    margin-bottom: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .btn-details {
+    background-color: #ff6f61;
+    color: #121212;
+    border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+    text-align: center;
+  }
+
+  .btn-details:hover {
+    background-color: #e85b4c;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    body {
+      padding: 0 1rem 2rem 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2rem 0 1.5rem 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h2>Our Car Inventory</h2>
+
+<section class="inventory-grid">
+  <article class="car-card">
+    <img class="car-image" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80" alt="Red sports car" />
+    <div class="car-content">
+      <h3 class="car-model">2023 Ferrari F8 Tributo</h3>
+      <p class="car-details">650 HP, 0-60 mph in 2.9s, V8 engine, striking red finish, and premium leather interior.</p>
+      <a href="#" class="btn-details">View Details</a>
+    </div>
+  </article>
+
+  <article class="car-card">
+    <img class="car-image" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=600&q=80" alt="Black luxury SUV" />
+    <div class="car-content">
+      <h3 class="car-model">2024 Range Rover Autobiography</h3>
+      <p class="car-details">Luxurious SUV with advanced tech, 518 HP V8, spacious cabin, and all-terrain capabilities.</p>
+      <a href="#" class="btn-details">View Details</a>
+    </div>
+  </article>
+
+  <article class="car-card">
+    <img class="car-image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Blue electric car" />
+    <div class="car-content">
+      <h3 class="car-model">2023 Tesla Model S Plaid</h3>
+      <p class="car-details">Electric powerhouse with 1,020 HP, 0-60 mph in 1.99s, autopilot, and premium tech features.</p>
+      <a href="#" class="btn-details">View Details</a>
+    </div>
+  </article>
+
+  <article class="car-card">
+    <img class="car-image" src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=600&q=80" alt="Classic muscle car" />
+    <div class="car-content">
+      <h3 class="car-model">1969 Ford Mustang Boss 429</h3>
+      <p class="car-details">Classic muscle car with a 429 ci V8 engine, iconic design, and legendary performance.</p>
+      <a href="#" class="btn-details">View Details</a>
+    </div>
+  </article>
+
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Car Showroom Services</title>
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0 2rem 3rem 2rem;
+  }
+
+  h2 {
+    text-align: center;
+    color: #ff6f61;
+    margin: 3rem 0 2rem 0;
+    font-weight: 900;
+    font-size: 2.8rem;
+  }
+
+  .services-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+  }
+
+  .service-card {
+    background-color: #1f1f1f;
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 6px 15px rgba(255, 111, 97, 0.25);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(255, 111, 97, 0.45);
+  }
+
+  .service-icon {
+    font-size: 3.5rem;
+    color: #ff6f61;
+    margin-bottom: 1rem;
+  }
+
+  .service-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ff6f61;
+    margin-bottom: 1rem;
+  }
+
+  .service-desc {
+    font-size: 1rem;
+    color: #c0c0c0;
+    line-height: 1.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    body {
+      padding: 0 1rem 2rem 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2rem 0 1.5rem 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h2>Our Services</h2>
+
+<section class="services-container">
+
+  <article class="service-card">
+    <div class="service-icon">🔧</div>
+    <h3 class="service-title">Maintenance & Repairs</h3>
+    <p class="service-desc">Comprehensive maintenance and repair services to keep your car running smoothly and safely.</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🚗</div>
+    <h3 class="service-title">Test Drives</h3>
+    <p class="service-desc">Experience your dream car firsthand with our hassle-free test drive options.</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">💼</div>
+    <h3 class="service-title">Financing Options</h3>
+    <p class="service-desc">Flexible financing plans tailored to fit your budget and get you on the road faster.</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🛡️</div>
+    <h3 class="service-title">Extended Warranty</h3>
+    <p class="service-desc">Protect your investment with our reliable extended warranty packages.</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">🧽</div>
+    <h3 class="service-title">Car Detailing</h3>
+    <p class="service-desc">Professional cleaning and detailing services to keep your vehicle looking brand new.</p>
+  </article>
+
+  <article class="service-card">
+    <div class="service-icon">📞</div>
+    <h3 class="service-title">24/7 Customer Support</h3>
+    <p class="service-desc">Dedicated support team available around the clock to assist with your needs.</p>
+  </article>
+
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Car Showroom Contact</title>
+<style>
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    padding: 0 2rem 3rem 2rem;
+  }
+
+  h2 {
+    text-align: center;
+    color: #ff6f61;
+    margin: 3rem 0 2rem 0;
+    font-weight: 900;
+    font-size: 2.8rem;
+  }
+
+  .contact-container {
+    max-width: 700px;
+    margin: 0 auto;
+    background-color: #1f1f1f;
+    border-radius: 12px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 8px 20px rgba(255, 111, 97, 0.3);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    color: #ff6f61;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: none;
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    font-size: 1rem;
+    resize: vertical;
+    transition: background-color 0.3s ease;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    background-color: #3c3c3c;
+    outline: none;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+
+  button {
+    background-color: #ff6f61;
+    color: #121212;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background-color: #e85b4c;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    body {
+      padding: 0 1rem 2rem 1rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin: 2rem 0 1.5rem 0;
+    }
+
+    .contact-container {
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h2>Contact Us</h2>
+
+<section class="contact-container">
+  <form action="#" method="POST" novalidate>
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+    <label for="phone">Phone Number</label>
+    <input type="text" id="phone" name="phone" placeholder="+1 234 567 8901" />
+
+    <label for="message">Your Message</label>
+    <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+</body>
+</html>
+
+
+</body>
+</html>
+
+
+</body>
+</html>
+
+</body>
+</html>
